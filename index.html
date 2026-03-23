@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vandora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="top-info-bar">
+    <div class="container">
+        <span>📍 Lagos, Nigeria</span>
+        <span>📞 08033180849</span>
+        <span>✉️ karomorris24@vandora.com</span>
+        <span>🕒 Mon - Sat 8am - 9pm</span>
+    </div>
+</div>
+
+   <div class="main-container">
+   <div class="left">  
+    <!--your products here -->
+  </div>
+
+  <h1>Vandora</h1>
+
+
+  <div class="products">
+
+    <div class="product">
+      <img src="promo4.jpeg">
+      <h3>Nike Air</h3>
+      <p>₦25,000</p>
+      <button onclick="addToCart('Nike Air', 25000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="promo5.jpeg">
+      <h3>Adidas Run</h3>
+      <p>₦22,000</p>
+      <button onclick="addToCart('Adidas Run', 22000)">Add to Cart</button>
+    </div>
+
+    
+    <div class="product">
+  <img src="promo6.jpeg">
+  <h3>Nike Air Max 270</h3>
+  <p>₦25,000</p>
+  <button onclick="addToCart('Nike Air Max 270', 25000)">Add to Cart</button>
+</div>
+
+<div class="video-container">
+    <video autoplay muted loop playsinline width="100%">
+        <source src="promo3.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+
+<div class="product">
+  <img src="images/nike.jpg">
+  <h3> Airpod Max 270</h3>
+  <p>₦25,000</p>
+  <button onclick="addToCart('Nike Air Max 270', 25000)">Add to Cart</button>
+</div>
+
+<div class="product">
+  <img src="images/nike.jpg">
+  <h3>Ihone 11</h3>
+  <p>₦350,000</p>
+  <button onclick="addToCart('Nike Air Max 270', 25000)">Add to Cart</button>
+</div>
+
+<div class="product">
+      <img src="images/adidas.jpg">
+      <h3>Adidas Run</h3>
+      <p>₦22,000</p>
+      <button onclick="addToCart('Adidas Run', 22000)">Add to Cart</button>
+    </div>
+
+
+<div class="video-container">
+    <video autoplay muted loop playsinline width="100%">
+        <source src="promo3.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="product">
+      <img src="images/adidas.jpg">
+      <h3>Adidas Run</h3>
+      <p>₦22,000</p>
+      <button onclick="addToCart('Adidas Run', 22000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="images/adidas.jpg">
+      <h3>Adidas Run</h3>
+      <p>₦22,000</p>
+      <button onclick="addToCart('Adidas Run', 22000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="images/adidas.jpg">
+      <h3>Adidas Run</h3>
+      <p>₦22,000</p>
+      <button onclick="addToCart('Adidas Run', 22000)">Add to Cart</button>
+    </div>
+
+    <div class="video-container">
+    <video autoplay muted loop playsinline width="100%">
+        <source src="promo3.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+</div>
+
+    <div class="product">
+      <img src="images/adidas.jpg">
+      <h3>Adidas Run</h3>
+      <p>₦22,000</p>
+      <button onclick="addToCart('Adidas Run', 22000)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="images/adidas.jpg">
+      <h3>Adidas Run</h3>
+      <p>₦22,000</p>
+      <button onclick="addToCart('Adidas Run', 22000)">Add to Cart</button>
+    </div>
+
+
+    <div class="product">
+      <img src="images/adidas.jpg">
+      <h3>Adidas Run</h3>
+      <p>₦22,000</p>
+      <button onclick="addToCart('Adidas Run', 22000)">Add to Cart</button>
+    </div>
+<div class="video-container">
+    <video autoplay muted loop playsinline width="100%">
+        <source src="promo3.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+</div>
+  </div>
+
+  <h2>Cart</h2>
+  <ul id="cart"></ul>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price) {
+    let product = { name, price, quantity: 1 };
+
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push(product);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(name + " added to cart");
+}
+</script>
+
